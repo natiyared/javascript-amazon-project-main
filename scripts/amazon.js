@@ -26,6 +26,15 @@ const products = [
     },
     priceCents: 2095,
   },
+  {
+    image: "images/products/black-2-slot-toaster.jpg",
+    name: "lot Toaster - Black",
+    rating: {
+      stars: 5,
+      count: 2197,
+    },
+    priceCents: 1899,
+  },
 ];
 
 let productsHTML = "";
@@ -49,7 +58,7 @@ products.forEach((product) => {
             <div class="product-rating-cou         nt link-primary">${product.rating.count}</div>
           </div>
 
-          <div class="product-price">$${product.priceCents / 100} </div>
+          <div class="product-price">$${(product.priceCents / 100).toFixed(2)} </div>
 
           <div class="product-quantity-container">
             <select>
