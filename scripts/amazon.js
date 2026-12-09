@@ -77,7 +77,15 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
       });
     }
 
+    let cartQuantity = 0;
+    cart.forEach((item) => {
+      cartQuantity += item.quantity;
+    });
+
     // Trace 6: Check `cart` in the console—clicking the same item twice should show `quantity: 2`
+
+    document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+    console.log(cartQuantity);
     console.log(cart);
   });
 });
