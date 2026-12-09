@@ -1,42 +1,3 @@
-const products = [
-  {
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-    rating: {
-      stars: 4.5,
-      count: 87,
-    },
-    priceCents: 1090,
-  },
-  {
-    image: "images/products/intermediate-composite-basketball.jpg",
-    name: "Intermediate Size Basketball",
-    rating: {
-      stars: 4,
-      count: 127,
-    },
-    priceCents: 2095,
-  },
-  {
-    image: "images/ratings/rating-40.png",
-    name: "Adults Plain Cotton T-Shirt - 2 Pack",
-    rating: {
-      stars: 4.5,
-      count: 56,
-    },
-    priceCents: 2095,
-  },
-  {
-    image: "images/products/black-2-slot-toaster.jpg",
-    name: "lot Toaster - Black",
-    rating: {
-      stars: 5,
-      count: 2197,
-    },
-    priceCents: 1899,
-  },
-];
-
 let productsHTML = "";
 products.forEach((product) => {
   productsHTML += `<div class="product-container">
@@ -82,11 +43,41 @@ products.forEach((product) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">Add to Cart</button>
+          <button class="add-to-cart-button button-primary js-add-to-cart" 
+          data-product-id = "${product.id}">Add to Cart</button>
         </div>
   `;
 });
 
-console.log(productsHTML);
-
 document.querySelector(".js-product-grid").innerHTML = productsHTML;
+
+document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+  button.addEventListener("click", () => {
+    // Trace 1: Read the clicked product name from the button's `data-product-name` attribute
+    const productId = button.dataset.productId;
+
+    // Trace 2: Will hold the existing cart item object if this product is already in `cart`
+    let matchingItem;
+
+    // Trace 3: Loop through `cart` and compare `productName` against each `item.productName`
+    cart.forEach((item) => {
+      if (productId === item.productId) {
+        // Trace 4: Use single `=` to assign/save `item` into `matchingItem`
+        matchingItem = item;
+      }
+    });
+
+    // Trace 5: If a match was found, add 1 to its existing `quantity`; otherwise push a new item
+    if (matchingItem) {
+      matchingItem.quantity += 1;
+    } else {
+      cart.push({
+        productId: productId,
+        quantity: 1,
+      });
+    }
+
+    // Trace 6: Check `cart` in the console—clicking the same item twice should show `quantity: 2`
+    console.log(cart);
+  });
+});
