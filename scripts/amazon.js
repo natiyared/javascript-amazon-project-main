@@ -1,5 +1,6 @@
-import { cart } from "./cart.js";
+import { cart, addToCart } from "./cart.js";
 import { products } from "../data/products.js";
+
 let productsHTML = "";
 
 products.forEach((product) => {
@@ -54,41 +55,24 @@ products.forEach((product) => {
 
 document.querySelector(".js-product-grid").innerHTML = productsHTML;
 
+function updateCartquantity() {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+
+  // Trace 6: Check `cart` in the console—clicking the same item twice should show `quantity: 2`
+
+  document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+  console.log(cartQuantity);
+  console.log(cart);
+}
+
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
     // Trace 1: Read the clicked product name from the button's `data-product-name` attribute
     const productId = button.dataset.productId;
-
-    // Trace 2: Will hold the existing cart item object if this product is already in `cart`
-    let matchingItem;
-
-    // Trace 3: Loop through `cart` and compare `productName` against each `item.productName`
-    cart.forEach((item) => {
-      if (productId === item.productId) {
-        // Trace 4: Use single `=` to assign/save `item` into `matchingItem`
-        matchingItem = item;
-      }
-    });
-
-    // Trace 5: If a match was found, add 1 to its existing `quantity`; otherwise push a new item
-    if (matchingItem) {
-      matchingItem.quantity += 1;
-    } else {
-      cart.push({
-        productId: productId,
-        quantity: 1,
-      });
-    }
-
-    let cartQuantity = 0;
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
-
-    // Trace 6: Check `cart` in the console—clicking the same item twice should show `quantity: 2`
-
-    document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
-    console.log(cartQuantity);
-    console.log(cart);
+    addToCart(productId);
+    updateCartquantity();
   });
 });
