@@ -1,4 +1,6 @@
+import { cart } from "./cart.js";
 let productsHTML = "";
+
 products.forEach((product) => {
   productsHTML += `<div class="product-container">
           <div class="product-image-container">
