@@ -55,3 +55,18 @@ export function removeFromCart(productId) {
   cart = newCart;
   saveToStorage();
 }
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+  let matchingItem;
+
+  // Trace 3: Loop through `cart` and compare `productName` against each `item.productName`
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      // Trace 4: Use single `=` to assign/save `item` into `matchingItem`
+      matchingItem = cartItem;
+    }
+  });
+  matchingItem.deliverOptionsId = deliveryOptionId;
+
+  saveToStorage();
+}

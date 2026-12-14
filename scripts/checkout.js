@@ -1,4 +1,4 @@
-import { cart, removeFromCart } from "./cart.js";
+import { cart, removeFromCart, updateDeliveryOption } from "./cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { deliverOptions } from "../data/deliveryOptions.js";
@@ -84,7 +84,9 @@ function deliveryOptionHTML(matchingProduct, cartItem) {
     const isChecked = deliverOption.id === cartItem.deliverOptionsId;
 
     html += `
-   <div class="delivery-option">
+   <div class="delivery-option js-delivery-option"
+   data-product-id = "${matchingProduct.id}"
+   data-delivery-option-id = "${deliverOption.id}">
   <input
       type="radio"
       class="delivery-option-input"
@@ -111,5 +113,12 @@ document.querySelectorAll(".js-delete-quantity").forEach((link) => {
       `.js-cart-item-container-${productId}`,
     );
     container.remove();
+  });
+});
+
+document.querySelectorAll(".js-delivery-option").forEach((element) => {
+  element.addEventListener("click", () => {
+    const { productId, deliveryOptionId } = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId);
   });
 });
