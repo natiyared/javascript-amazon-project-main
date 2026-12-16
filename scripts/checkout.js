@@ -1,5 +1,5 @@
-import { renderOrderSummery } from "./checkouts/order-summery.js";
+import { renderOrderSummary } from "./checkouts/order-summary.js";
+import { renderPaymentSummary } from "./checkouts/payment-summary.js";
 
-import { renderPaymentSummery } from "./checkouts/payment-summery.js";
-renderOrderSummery();
-renderPaymentSummery();
+renderOrderSummary();
+renderPaymentSummary();
