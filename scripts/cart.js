@@ -71,3 +71,5 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
     saveToStorage();
   }
 }
+
+loadFromStorage();
