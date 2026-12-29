@@ -1,3 +1,6 @@
+import { formatCurrency } from "../scripts/utils/money.js";
+
+// Looks up a single product instance by its ID from the converted `products` array.
 export function getProduct(productId) {
   let matchingProduct;
   products.forEach((product) => {
@@ -7,6 +10,35 @@ export function getProduct(productId) {
   });
   return matchingProduct;
 }
+
+class Product {
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+
+  constructor(productDetails) {
+    // Copy each field from the raw catalog object onto this new `Product` pouch.
+    this.id = productDetails.id;
+    this.image = productDetails.image;
+    this.name = productDetails.name;
+    this.rating = productDetails.rating;
+    this.priceCents = productDetails.priceCents;
+  }
+
+  // Shared prototype method: builds the star-rating image path for `this` product.
+  getStartUrl() {
+    return `images/ratings/rating-${this.rating.stars * 10}.png`;
+  }
+
+  // Shared prototype method: formats `this.priceCents` into a dollar string.
+  getPrice() {
+    return `$${formatCurrency(this.priceCents)}`;
+  }
+}
+
+// Convert every raw catalog object into a `Product` instance in one pass.
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -157,6 +189,7 @@ export const products = [
   },
   {
     id: "901eb2ca-386d-432e-82f0-6fb1ee7bf969",
+    // Fixed: restored beige curtains filename to match `images/products/`.
     image: "images/products/blackout-curtain-set-beige.webp",
     name: "Blackout Curtains Set 4-Pack - Beige",
     rating: {
@@ -403,6 +436,7 @@ export const products = [
   },
   {
     id: "02e3a47e-dd68-467e-9f71-8bf6f723fdae",
+    // Fixed: matches `blackout-curtains-black.jpg` in `images/products/`.
     image: "images/products/blackout-curtains-black.jpg",
     name: "Blackout Curtains Set 42 x 84-Inch - Black, 2 Panels",
     rating: {
@@ -478,4 +512,7 @@ export const products = [
     priceCents: 2400,
     keywords: ["sweaters", "hoodies", "apparel", "mens"],
   },
-];
+].map((productDetails) => {
+  // Pass each raw catalog item into `new Product(...)` to return a `Product` instance.
+  return new Product(productDetails);
+});
